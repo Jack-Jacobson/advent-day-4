@@ -16,7 +16,17 @@ const app = new App({
         }
     });
 
-    app.event('')
+    app.event('message', async({ event, client }) => {
+        await client.reactions.add({
+            channel: event.channel,
+            timestamp: event.ts,
+            name: 'star',
+        });
+    });
+
+    app.message(/pineapple/i, async({ say }) => {
+        await say ("It better not be on pizza.")
+    });
 
     await app.start(process.env.PORT || 3000);
 
